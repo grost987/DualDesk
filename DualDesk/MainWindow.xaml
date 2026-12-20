@@ -1,7 +1,7 @@
 ﻿<Window x:Class="DualDesk.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="DualDesk Multiseat"
+        Title="{Binding Title}"
         Height="780" Width="1200"
         MinHeight="650" MinWidth="950"
         WindowStartupLocation="CenterScreen"
@@ -112,7 +112,7 @@ CornerRadius="12"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center">
 
-                    <TextBlock Text="●  СИСТЕМА АКТИВНА"
+                    <TextBlock Text="{Binding StatusText}"
                                Foreground="#42D6A0"
                                FontSize="11"
                                FontWeight="Bold"/>

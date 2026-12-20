@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Forms;
+using DualDesk.ViewModels.Shell;
 
 namespace DualDesk
 {
@@ -10,6 +11,7 @@ namespace DualDesk
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new MainWindowViewModel();
             DetectMonitors();
         }
 
