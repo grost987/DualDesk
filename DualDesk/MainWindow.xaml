@@ -208,8 +208,9 @@ CornerRadius="12"
 
                             <TextBlock Text="Монитор"
                                        Foreground="#8D9AB0"/>
-                            <TextBlock Text="Не назначен"
-                                       Margin="0,4,0,15"/>
+                            <TextBlock x:Name="Monitor1Text"
+           Text="Обнаружение..."
+           Margin="0,4,0,15"/>
 
                             <TextBlock Text="Клавиатура и мышь"
                                        Foreground="#8D9AB0"/>
@@ -254,8 +255,9 @@ CornerRadius="12"
 
                             <TextBlock Text="Монитор"
                                        Foreground="#8D9AB0"/>
-                            <TextBlock Text="Не назначен"
-                                       Margin="0,4,0,15"/>
+                            <TextBlock x:Name="Monitor2Text"
+           Text="Обнаружение..."
+           Margin="0,4,0,15"/>
 
                             <TextBlock Text="Клавиатура и мышь"
                                        Foreground="#8D9AB0"/>

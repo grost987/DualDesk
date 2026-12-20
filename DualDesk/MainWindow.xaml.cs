@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿
+using System.Linq;
+using System.Windows;
 using System.Windows.Forms;
 
 namespace DualDesk
@@ -8,24 +10,36 @@ namespace DualDesk
         public MainWindow()
         {
             InitializeComponent();
-
             DetectMonitors();
         }
 
         private void DetectMonitors()
         {
-            var monitors = Screen.AllScreens;
+            var monitors = Screen.AllScreens
+                .OrderBy(screen => screen.Primary ? 0 : 1)
+                .ToArray();
 
-            string message = $"Найдено мониторов: {monitors.Length}\n\n";
-
-            foreach (var monitor in monitors)
+            if (monitors.Length < 2)
             {
-                message += $"Монитор: {monitor.DeviceName}\n";
-                message += $"Разрешение: {monitor.Bounds.Width} x {monitor.Bounds.Height}\n";
-                message += $"Основной: {(monitor.Primary ? "Да" : "Нет")}\n\n";
+                Monitor1Text.Text = monitors.Length > 0
+                    ? $"{monitors[0].DeviceName} — {monitors[0].Bounds.Width} x {monitors[0].Bounds.Height}"
+                    : "Монитор не обнаружен";
+
+                Monitor2Text.Text = "Монитор не обнаружен";
+
+                System.Windows.MessageBox.Show(
+                    "Для работы DualDesk необходимо подключить два монитора.",
+                    "DualDesk"
+                );
+
+                return;
             }
 
-            System.Windows.MessageBox.Show(message, "DualDesk — обнаружение мониторов");
+            Monitor1Text.Text =
+                $"{monitors[0].DeviceName} — {monitors[0].Bounds.Width} x {monitors[0].Bounds.Height}";
+
+            Monitor2Text.Text =
+                $"{monitors[1].DeviceName} — {monitors[1].Bounds.Width} x {monitors[1].Bounds.Height}";
         }
     }
 }
